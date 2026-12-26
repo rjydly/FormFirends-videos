@@ -1517,7 +1517,7 @@ function s11(t) {
     }
   });
 
-  bubble(760, 915, pop(t, B.asks + 0.16, 0.24), 'ok?', 770, 1095, { size: 58, col: '#ffffff' });
+  bubble(800, 690, pop(t, B.asks + 0.16, 0.24), 'ok?', 790, 850, { size: 58, col: '#ffffff' });
 }
 
 // ===== SCENE 12: 14.76 -> 17.14 s | "You push the basket toward her. Damn." =====

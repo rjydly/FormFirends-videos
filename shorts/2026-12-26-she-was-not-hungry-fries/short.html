@@ -2590,7 +2590,7 @@ function s11(t) {
     }
   });
 
-  bubble(760, 915, pop(t, B.asks + 0.16, 0.24), 'ok?', 770, 1095, { size: 58, col: '#ffffff' });
+  bubble(800, 690, pop(t, B.asks + 0.16, 0.24), 'ok?', 790, 850, { size: 58, col: '#ffffff' });
 }
 
 // ===== SCENE 12: 14.76 -> 17.14 s | "You push the basket toward her. Damn." =====
@@ -2731,6 +2731,20 @@ function ffOutro(t) {
 }
 // ===== END CLOSING CARD =====
 SCENES.push({ start: 16.79, end: DURATION, fade: 0.2, fn: ffOutro });
+
+
+(() => {
+  const until = 19.6, list = SCENES.slice().sort((a, b) => a.start - b.start);
+  let covered = 0;
+  for (const sc of list) {
+    if (typeof sc.fn !== 'function') throw new Error('SCENES has an entry without a function: ' + JSON.stringify(sc));
+    const opaqueFrom = sc.start + (sc.fade || 0);
+    if (Math.min(opaqueFrom, until) > covered + 0.02 && sc.start > 0) throw new Error('SCENES gap: nothing opaque on screen between ' + covered.toFixed(2) + ' and ' + opaqueFrom.toFixed(2) + ' s');
+    covered = Math.max(covered, sc.end);
+  }
+  window.__SCENES = list.map(sc => ({ start: sc.start, end: sc.end, fade: sc.fade || 0, cover: !!sc.cover }));
+  if (covered < until - 0.02) throw new Error('SCENES ends at ' + covered.toFixed(2) + ' s but must reach ' + until + ' s');
+})();
 
 
 const listaGolpes = prepararSubtitulos(WORDS_DATA, DURATION);
