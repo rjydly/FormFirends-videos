@@ -48,15 +48,8 @@ TTS_MODELS = model_list("GEMINI_TTS_MODELS", "")
 TTS_VOICE = os.environ.get("TTS_VOICE") or "Puck"
 TTS_STYLE = os.environ.get("TTS_STYLE") or prompts.VOICE_STYLE
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "small.en"
-TOPIC_WINDOW_DAYS = int(os.environ.get("TOPIC_WINDOW_DAYS") or 120)
-
-
-def load_videos():
-    """Registre dels vídeos publicats (shorts/videos.csv)."""
-    if not VIDEOS_CSV.exists():
-        return []
-    with open(VIDEOS_CSV, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+LAST_TOPICS = 30  # quants vídeos enrere no es poden repetir
+TOPICS_MD = SHORTS / "temes.md"
 
 
 def append_video(meta, folder):
@@ -78,18 +71,21 @@ def append_video(meta, folder):
                     "model_veu": models.get("veu", ""), "carpeta": folder.name})
 
 
-def recent_topics(videos, days=TOPIC_WINDOW_DAYS):
-    """Temes (i títols) publicats els últims `days` dies: Gemini no en pot triar cap."""
-    since = dt.date.today() - dt.timedelta(days=days)
-    out = []
-    for e in videos:
-        try:
-            when = dt.date.fromisoformat(e["data"])
-        except (KeyError, ValueError):
-            continue
-        if when >= since:
-            out.append(f"{e['tema']} (\"{e['titol']}\", {e['data']})" if e.get("titol") else e["tema"])
-    return out
+def recent_topics():
+    """Línies de shorts/temes.md («data · tema · títol»), de la més nova a la més antiga: Gemini no en pot repetir cap."""
+    lines = TOPICS_MD.read_text(encoding="utf-8").splitlines() if TOPICS_MD.exists() else []
+    found = dict.fromkeys(x[2:].strip() for x in lines if x.startswith("- ") and x[2:].strip())
+    return sorted(found, key=lambda x: x[:10], reverse=True)[:LAST_TOPICS]
+
+
+def add_topic(meta):
+    """Apunta a dalt de la llista el tema d'un vídeo acabat, publicat o no, i en deixa només els últims LAST_TOPICS."""
+    text = TOPICS_MD.read_text(encoding="utf-8") if TOPICS_MD.exists() else ""
+    head = [x for x in text.splitlines() if not x.startswith("- ")] or ["# Temes dels últims vídeos", ""]
+    clean = [" ".join(str(meta[k]).split()) for k in ("topic", "title")]
+    new = " · ".join([dt.date.today().isoformat(), *clean])
+    lines = [new] + [x for x in recent_topics() if x != new]
+    TOPICS_MD.write_text("\n".join(head).rstrip() + "\n\n" + "\n".join(f"- {x}" for x in lines[:LAST_TOPICS]) + "\n", encoding="utf-8")
 
 
 def stored_shorts():
@@ -292,13 +288,11 @@ def voice_over(g, folder, data):
 
 def create_short(g):
     skill = SKILL.read_text() + prompts.AUTOMATED
-    used = recent_topics(load_videos())
-    waiting = sorted({m["topic"] for _, m in stored_shorts()})
-    print(f"[guió] temes vetats: {len(used)} publicats els últims {TOPIC_WINDOW_DAYS} dies i {len(waiting)} guardats al repo")
-    used += waiting
+    used = recent_topics()
+    print(f"[guió] temes vetats (shorts/temes.md): {len(used)}")
 
     # --- A: situació i guió ---
-    txt, model_a = g.generate("guió", TEXT_MODELS, skill, prompts.stage_a(used, TOPIC_WINDOW_DAYS, os.environ.get("TOPIC") or None),
+    txt, model_a = g.generate("guió", TEXT_MODELS, skill, prompts.stage_a(used, os.environ.get("TOPIC") or None),
                               json_mode=True, temperature=1.0)
     data = load_json_loose(txt)
     sentences = [s for s in data["sentences"] if s.get("text", "").strip()]
@@ -345,6 +339,7 @@ def create_short(g):
     meta["models"]["so"] = model_d
     meta["reserva"] = True  # acabat: a punt per publicar
     (folder / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    add_topic(meta)
 
     return folder, meta
 

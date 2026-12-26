@@ -100,7 +100,6 @@ jobs:
           TTS_VOICE: ${{ vars.TTS_VOICE }}
           TTS_STYLE: ${{ vars.TTS_STYLE }}
           WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
-          TOPIC_WINDOW_DAYS: ${{ vars.TOPIC_WINDOW_DAYS }}
           REVIEW_ROUNDS: ${{ vars.REVIEW_ROUNDS }}
           SFX_PACK: sounds.sfxpack
           BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}

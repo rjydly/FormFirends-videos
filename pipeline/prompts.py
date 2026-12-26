@@ -26,7 +26,7 @@ so ignore every instruction above about telling the user to click buttons in ind
 
 STAGE_A = """Write the next short (only the situation and the spoken script).
 
-Situations already used (published in the last {days} days, or finished and waiting). You MUST NOT pick any of them or the same joke
+Situations of the last videos (date · situation · title). You MUST NOT pick any of them, a variation of them or the same joke
 told another way. Choose a clearly different everyday disaster:
 {used}
 
@@ -224,9 +224,9 @@ The animation code (use its beat times, entries, impacts and stamps to place eve
 Return ONLY the JSON object."""
 
 
-def stage_a(used, days, forced_topic=None):
+def stage_a(used, forced_topic=None):
     forced = f"The situation for this video is fixed: {forced_topic}\n" if forced_topic else ""
-    return STAGE_A.format(used="\n".join(f"- {u}" for u in used) or "- (none yet)", days=days, forced=forced)
+    return STAGE_A.format(used="\n".join(f"- {u}" for u in used) or "- (none yet)", forced=forced)
 
 
 def _json(words):

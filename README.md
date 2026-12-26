@@ -3,7 +3,7 @@
 Cada dia, GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb els ninots d'Oops History, per enviar a la parella:
 *"You made plans with your girlfriend. She fell back asleep. Damn."* Tot amb serveis gratuïts.
 
-1. **Guió** (Gemini): tria una situació nova i escriu l'acudit. No repeteix res dels últims 120 dies.
+1. **Guió** (Gemini): tria una situació nova i escriu l'acudit. No repeteix cap tema dels últims 30 vídeos, apuntats a `shorts/temes.md`.
 2. **Veu** (Gemini TTS), amb la mateixa veu i el mateix prompt que Oops History. Si falla, Edge TTS. Els silencis massa llargs entre frases es retallen.
 3. **Temps de cada paraula** amb Whisper.
 4. **Animació** (Gemini): escriu només les escenes. El ninot, la parella de sempre, el llit, el mòbil, els missatges i els subtítols surten de `skill/`.
@@ -42,8 +42,7 @@ publicar Gemini no respon, surt el més antic de la reserva.
 
 ## Opcions (Variables)
 
-`GEMINI_MODELS`, `GEMINI_TTS_MODELS`, `GEMINI_THINKING_LEVEL`, `TTS_VOICE` (per defecte `Puck`), `TTS_STYLE`, `WHISPER_MODEL`, `TOPIC_WINDOW_DAYS` (120)
-i `REVIEW_ROUNDS` (1). El to dels guions es canvia a `skill/short-studio.md`, seccions 0 i 1.
+`GEMINI_MODELS`, `GEMINI_TTS_MODELS`, `GEMINI_THINKING_LEVEL`, `TTS_VOICE` (per defecte `Puck`), `TTS_STYLE`, `WHISPER_MODEL` i `REVIEW_ROUNDS` (1). El to dels guions es canvia a `skill/short-studio.md`, seccions 0 i 1.
 
 ## Alerta
 
