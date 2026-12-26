@@ -11,7 +11,7 @@ on:
         options: [full, test, voices]
         default: full
       topic:
-        description: "Situació forçada (opcional, només mode full), p. ex. "she steals your fries""
+        description: "Situació forçada (opcional, només mode full), p. ex. she steals your fries"
         required: false
       test_short:
         description: "Carpeta de shorts/ per al mode test"
