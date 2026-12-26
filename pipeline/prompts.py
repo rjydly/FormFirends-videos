@@ -6,7 +6,8 @@ VOICE_STYLE = (
     "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. "
     "pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence "
     "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated. "
-    "the only exception is the word \"Damn\": say it a bit slowly, stretching the vowel, with strong emphasis and a tired, resigned tone, "
+    "very important: the word \"Damn\" is the punchline and the only exception. every time it appears, say it slowly and heavily stressed, "
+    "clearly louder than the words around it, stretching the vowel for about half a second, dry and resigned. "
     "then go straight back to the normal fast pace"
 )
 
