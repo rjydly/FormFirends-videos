@@ -200,4 +200,16 @@ function bedTop(t, people, o = {}) {
   ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.moveTo(-40, y + 194); ctx.bezierCurveTo(180, y + 134 - br, 420, y + 154 - br, 540, y + 194); ctx.bezierCurveTo(660, y + 154 - br, 900, y + 134 - br, 1120, y + 194); ctx.lineTo(1120, y + 270); ctx.bezierCurveTo(900, y + 214 - br, 660, y + 234 - br, 540, y + 270); ctx.bezierCurveTo(420, y + 234 - br, 180, y + 214 - br, -40, y + 270); ctx.closePath(); ctx.fill();
   if (o.over) o.over(br);
 }
+// Dead stare to the camera (heavy eyelids, flat mouth): the face of every "Damn.". Use: who(x, g, s, dead(HIM)) or drawCuteHead + onHead.
+const deadEyes = (skin = '#f8d4ad') => { [-29, 29].forEach(x => { ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(x, -12, 25, 13, 0, 0, Math.PI * 2); ctx.fill(); line([[x - 13, 0], [x + 13, 0]], 6, '#141216'); line([[x - 13, -24], [x + 13, -24]], 6, '#141216'); }); };
+const dead = p => ({ ...p, expr: 'grumpy', onHead: () => { if (p.onHead) p.onHead(); deadEyes(p.skinCol); } });
+// Her bedroom. night: true = dark, moon in the window. Floor line at y = 1400.
+function bedroom(t, night) {
+  drawRoom(t, night ? { wall: '#2c3560', panel: '#252b4e', rail: '#3b4478', floor: '#3a3152', glow: 'rgba(150,170,255,0.18)' } : { wall: '#8f7fb8', panel: '#6d5d97', rail: '#b7a6dc', floor: '#a87c5c', glow: 'rgba(255,220,170,0.4)', gx: 830 });
+  drawWindow(830, 700, 250, 320, night ? '#141c40' : '#a9dcee', night ? '#4b4f8a' : '#e2708a'); if (night) { disc(870, 780, 34, '#f4f0d8', 0); [[770, 760], [750, 870], [900, 900]].forEach(([x, y]) => disc(x, y, 4, '#fff', 0)); }
+  at(250, 800, 1, () => { box(-110, -90, 220, 180, 8, '#f5efe2', 8); heart(0, 8, 1.1, night ? '#8a3f5c' : LOVE); }, Math.sin(t * 0.8) * 0.02);
+  line([[-440, 640], [120, 690], [540, 640], [960, 690], [1500, 640]], 5, '#141216'); for (let i = 0; i < 12; i++) disc(-40 + i * 105, 676 + Math.sin(i * 1.4) * 16, 11, ['#ffc94a', '#ff8fa0', '#8fe0ff'][i % 3], 4);
+}
+// Bunch of flowers held in a hand at (0, 0). wilt: 0 fresh, 1 dead.
+function flowers(s = 1, wilt = 0) { at(0, 0, s, () => { [[-52, '#ff5d73'], [-26, '#ffc94a'], [0, '#ff8fa0'], [26, '#ffffff'], [52, '#ff5d73']].forEach(([x, c], i) => { const h = 150 - Math.abs(x) * 0.5, a = lerp(x / 120, (x < 0 ? -1 : 1) * 1.9, wilt), px = x * 0.5 + Math.sin(a) * 60, py = -h + 50 - Math.cos(a) * 50; ctx.strokeStyle = wilt > 0.6 ? '#8a7a45' : '#4f8446'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(x * 0.6, -h, px, py); ctx.stroke(); disc(px, py, 24, wilt > 0.6 ? '#a87a6a' : c, 5); disc(px, py, 8, wilt > 0.6 ? '#6b5a35' : '#ffe28a', 0); }); poly([[-52, -84], [52, -84], [16, 40], [-16, 40]], '#f5efe2', 6); box(-24, -26, 48, 16, 6, LOVE, 5); }); }
 // ===== END COUPLE KIT =====

@@ -1,9 +1,10 @@
 name: Veu dels guions escrits a mà
 
 # Quan es puja un shorts/<carpeta>/guio.json, li posa la veu (Gemini TTS) i els temps de cada paraula (Whisper).
+# Per tornar a fer la veu d'un guió, esborra el seu timestamps.json.
 on:
   push:
-    paths: ["shorts/*/guio.json"]
+    paths: ["shorts/*/guio.json", "shorts/*/timestamps.json"]
   workflow_dispatch:
 
 permissions:

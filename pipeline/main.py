@@ -267,11 +267,15 @@ def voice_over(g, folder, data):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{cut:.2f}", "-i", str(wav), str(trimmed)], check=True)
         trimmed.replace(wav)
         heard = [{**h, "s": h["s"] - cut, "e": h["e"] - cut} for h in heard if h["s"] >= cut]
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k",
-                    str(folder / "voice.mp3")], check=True)
     voice_dur = media_duration(wav)
     heard = align.fill_holes(script.split(), heard, wav, voice_dur, WHISPER_MODEL)
-    words = align.mark_highlights(align.align(script.split(), heard, voice_dur), sentences)
+    words, cut = audio.tighten(wav, align.align(script.split(), heard, voice_dur))
+    if cut:
+        print(f"[veu] silencis entre frases: he retallat {cut:.1f}s")
+        voice_dur = media_duration(wav)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k",
+                    str(folder / "voice.mp3")], check=True)
+    words = align.mark_highlights(words, sentences)
     duration = round(max(voice_dur, words[-1]["e"]) + TAIL, 1)
     last = len(script.split()) - len(sentences[-1]["text"].split())  # la targeta final entra amb l'última frase
     outro = round(words[last]["s"] - 0.05, 2)

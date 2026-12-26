@@ -3,9 +3,9 @@ import json
 
 # Com ha de llegir la veu (Gemini TTS). S'envia a part del text: no surt mai a l'àudio.
 VOICE_STYLE = (
-    "deadpan comedy. completely flat, tired, resigned, like a man reading his own incident report. dry and calm, never "
-    "excited, never laughing, never an advert. brisk pace, clear pronunciation, a full stop is a tiny beat, and just before "
-    "a one-word sentence like 'Damn.' leave half a second of silence and then say it low and defeated"
+    "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. "
+    "pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence "
+    "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated"
 )
 
 SFX_KINDS = [
