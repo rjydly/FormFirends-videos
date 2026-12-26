@@ -144,7 +144,8 @@ def validate(folder, start, end):
 
 def make_voice(g, script, out_wav):
     try:
-        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE)
+        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE,
+                     accents=[(r"\bDamn\b[.!]*", prompts.DAMN_STYLE)])
     except GeminiError as e:
         if os.environ.get("EDGE_TTS_FALLBACK", "1") == "0":
             raise
