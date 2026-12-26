@@ -1,0 +1,34 @@
+{
+ "title": "You Booked a Noon Flight. He Woke You at Four a.m.",
+ "topic": "Boyfriend arrives at the airport six hours early",
+ "duration": 25.6,
+ "caption": "Still waiting for gate twelve to move. Let your friends vote. Link in bio.",
+ "hashtags": [
+  "#couples",
+  "#relationshiphumor",
+  "#formfriends",
+  "#travelcouples",
+  "#airporthumor",
+  "#couplecomedy"
+ ],
+ "voice": "Puck",
+ "models": {
+  "guió": "gemini-4-helium",
+  "veu": "gemini-3.8-flash-tts",
+  "animació": "gemini-4-hydrogen",
+  "so": "gemini-4-hydrogen"
+ },
+ "portada": "SIX HOURS EARLY",
+ "outro": 22.93,
+ "poll": {
+  "question": "Who arrives six hours early?",
+  "a": "ME",
+  "b": "HIM",
+  "pct": 3
+ },
+ "revisio": [
+  "part 1: t=1.61s hearts covered 12:00 boarding pass -> raised hearts to y=990, shortened ticket subtext to PM, moved arm outward; t=3.41s 4:00 AM clock clipped by left edge -> shifted bedside table/clock right to x=138 and bed to x=560; t=4.71s & t=10.59s parked plane tail stuck out of HER head -> centered outside plane at x=535 between characters; t=5.65s & t=6.65s COFFEE & CO. awning overlapped subtitles -> lowered kiosk awning to y=750..875 and shutter to y=875..1360; t=9.83s CHECK #9 badge covered FLT 402 row on departure board -> moved badge to y=500, scaled/lowered board to y=1055, lowered floor to 1580 and HIM to 1835; t=11.32s GATE 12 sign overlapped subtitles and ticket touched HIM face -> lowered gateSign to y=885 and pulled ticket arm to x=124",
+  "part 2: t=14.94s, 15.92s HER looked like a detached head resting on bench without a clear body connection -> added visible plush pillow, connected hoodie shoulder into blanket with folded white cuff and resting arm; t=16.59s, 17.16s sarcastic thumbs-up in s10 was hidden behind her thick hair -> shifted backArm outward to wx=148, wy=-125 so thumb is unmistakable in open window; t=19.74s, 21.25s muffin price tag was mirrored backwards (ee.41$) by HIM's facing:-1 and dangled between legs at 19.74s -> added flipText to muffinHalf to un-mirror tag and delayed muffin pull to B.shares smoothly from bakery bag"
+ ],
+ "reserva": true
+}
