@@ -154,9 +154,11 @@ const skirt = (col, apron) => () => { poly([[-54, 8], [54, 8], [86, 112], [-86, 
 // ===== END KIT =====
 
 // ===== COUPLE KIT: the recurring cast and their world =====
+// say('asleep') = second when that word starts (say('damn', 1) = its 2nd time). Use it after WORDS_DATA, for every beat.
+const say = (w, n = 0) => { const clean = x => x.toLowerCase().replace(/[^a-z0-9]/g, ''), hit = WORDS_DATA.filter(x => clean(x.w) === clean(w))[n]; if (!hit) throw new Error(`say(): "${w}" (${n}) is not in the script`); return hit.s; };
 // Hair that falls at both sides of the face (use as onHead). len 60-120.
 const longHair = (col, len = 84) => () => { [-1, 1].forEach(d => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(d * 78, -58); ctx.quadraticCurveTo(d * 124, -30, d * 118, len * 0.6); ctx.quadraticCurveTo(d * 114, len + 14, d * 88, len); ctx.quadraticCurveTo(d * 74, len * 0.6, d * 88, -4); ctx.closePath(); ctx.fill(); ink(6.5); ctx.stroke(); }); };
-const messyHair = (col, len = 84) => () => { longHair(col, len)(); [[-58, -84, -0.7], [-14, -100, -0.15], [34, -96, 0.35], [72, -72, 0.9]].forEach(([x, y, r]) => at(x, y, 1, () => { poly([[-15, 10], [-4, -40], [15, 10]], col, 6); ctx.fillStyle = col; ctx.fillRect(-16, 7, 32, 13); }, r)); };
+const messyHair = (col, len = 84) => () => { longHair(col, len)(); [[-66, -70, -96, -112, -122, -94], [-30, -86, -52, -138, -84, -140], [6, -90, 26, -132, 66, -128], [58, -78, 104, -104, 116, -74]].forEach(([x, y, cx, cy, tx, ty]) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - 15, y + 4); ctx.quadraticCurveTo(cx, cy, tx, ty); ctx.quadraticCurveTo(cx + 14, cy + 22, x + 17, y + 4); ctx.fill(); ink(6); ctx.stroke(); }); W(() => { ctx.beginPath(); ctx.ellipse(0, 0, 98, 88, 0, 0, 7); ctx.clip(); ctx.fillStyle = col; ctx.fillRect(-100, -90, 200, 22); }); };
 // THE COUPLE. Same clothes, hair and size in every video: spread them and add the pose, e.g. who(x, g, s, { ...HER, expr: 'happy' }).
 const HIM = { outfit: 'hoodie', bodyCol: '#3f8fb5', hairCol: '#332018' };
 const HER = { outfit: 'hoodie', bodyCol: '#e2708a', hairCol: '#8a4a24', onHead: longHair('#8a4a24') };
@@ -203,10 +205,10 @@ function bedTop(t, people, o = {}) {
 // Dead stare to the camera (heavy eyelids, flat mouth): the face of every "Damn.". Use: who(x, g, s, dead(HIM)) or drawCuteHead + onHead.
 const deadEyes = (skin = '#f8d4ad') => { [-29, 29].forEach(x => { ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(x, -12, 25, 13, 0, 0, Math.PI * 2); ctx.fill(); line([[x - 13, 0], [x + 13, 0]], 6, '#141216'); line([[x - 13, -24], [x + 13, -24]], 6, '#141216'); }); };
 const dead = p => ({ ...p, expr: 'grumpy', onHead: () => { if (p.onHead) p.onHead(); deadEyes(p.skinCol); } });
-// Her bedroom. night: true = dark, moon in the window. Floor line at y = 1400.
-function bedroom(t, night) {
+// Her bedroom. night: true = dark, moon in the window. sky: window color. Floor line at y = 1400.
+function bedroom(t, night, sky) {
   drawRoom(t, night ? { wall: '#2c3560', panel: '#252b4e', rail: '#3b4478', floor: '#3a3152', glow: 'rgba(150,170,255,0.18)' } : { wall: '#8f7fb8', panel: '#6d5d97', rail: '#b7a6dc', floor: '#a87c5c', glow: 'rgba(255,220,170,0.4)', gx: 830 });
-  drawWindow(830, 700, 250, 320, night ? '#141c40' : '#a9dcee', night ? '#4b4f8a' : '#e2708a'); if (night) { disc(870, 780, 34, '#f4f0d8', 0); [[770, 760], [750, 870], [900, 900]].forEach(([x, y]) => disc(x, y, 4, '#fff', 0)); }
+  drawWindow(830, 700, 250, 320, sky || (night ? '#141c40' : '#a9dcee'), night ? '#4b4f8a' : '#e2708a'); if (night) { disc(870, 780, 34, '#f4f0d8', 0); [[770, 760], [750, 870], [900, 900]].forEach(([x, y]) => disc(x, y, 4, '#fff', 0)); }
   at(250, 800, 1, () => { box(-110, -90, 220, 180, 8, '#f5efe2', 8); heart(0, 8, 1.1, night ? '#8a3f5c' : LOVE); }, Math.sin(t * 0.8) * 0.02);
   line([[-440, 640], [120, 690], [540, 640], [960, 690], [1500, 640]], 5, '#141216'); for (let i = 0; i < 12; i++) disc(-40 + i * 105, 676 + Math.sin(i * 1.4) * 16, 11, ['#ffc94a', '#ff8fa0', '#8fe0ff'][i % 3], 4);
 }

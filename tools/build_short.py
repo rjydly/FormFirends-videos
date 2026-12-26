@@ -132,7 +132,7 @@ CHECK = r"""
     if (Math.min(opaqueFrom, until) > covered + 0.02 && sc.start > 0) throw new Error('SCENES gap: nothing opaque on screen between ' + covered.toFixed(2) + ' and ' + opaqueFrom.toFixed(2) + ' s');
     covered = Math.max(covered, sc.end);
   }
-  window.__SCENES = list.map(sc => ({ start: sc.start, end: sc.end, fade: sc.fade || 0 }));
+  window.__SCENES = list.map(sc => ({ start: sc.start, end: sc.end, fade: sc.fade || 0, cover: !!sc.cover }));
   if (covered < until - 0.02) throw new Error('SCENES ends at ' + covered.toFixed(2) + ' s but must reach ' + until + ' s');
 })();
 """

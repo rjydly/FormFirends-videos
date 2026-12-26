@@ -49,7 +49,7 @@ async function frameAt(t, type = 'image/jpeg') {
 // (dins del 3:4 central, que és el que ensenya la graella d'Instagram).
 async function makeCover(text, file) {
   const b64 = await page.evaluate((raw) => {
-    const first = (window.__SCENES || [])[0];
+    const list = window.__SCENES || [], first = list.find(s => s.cover) || list[0]; // l'escena marcada amb cover: true
     window.__noSubs = true;
     window.renderAt(first ? first.start + (first.end - first.start) * 0.6 : 1.5);
     window.__noSubs = false;

@@ -63,9 +63,10 @@ KIT_NOTE = """
 ## THE KIT (already loaded before your code: use it, NEVER declare any of its names again)
 Besides the helpers above, all of this already exists: shortcuts, worlds and props, and at the end the COUPLE KIT.
 - The couple is always the same two people: spread `HIM` and `HER` (or `HER_BED`, with messy hair) and add only the pose:
-  `who(x, groundY, s, {{ ...HER, expr: 'grumpy', facing: -1, backArm: armTo('back', 90, -120) }})`. Never change their clothes, hair or size.
+  `who(x, groundY, s, {{ ...HER, expr: 'grumpy', facing: -1, backArm: armTo('back', 90, -120) }})`. Never change their clothes, hair or size unless the script does.
   If the script talks about another partner or a friend, make them a constant in the same way, with their own hair and color.
 - `phone` + `chatTop` + `chatMsg` for text messages, `bubble` for speech, `bedSide` / `bedTop` for beds, `alarmClock`, `zzz`, `hearts`, `heart`.
+- `say('word', n)` gives the second a word starts: put every beat in one object at the top, as the example does, never typed numbers.
 - `who` puts feet on the ground, `seat` is for people without legs on screen (sofa, car, behind a table).
 {kit}
 """
@@ -93,7 +94,8 @@ the FLASHES and the subtitles), the hf-seek listener and the animation loop.
 So you write ONLY the JavaScript that is unique to this video (file `scenes.js`):
 1. The first line must be exactly: const WORDS_DATA = WORDS_JSON_PLACEHOLDER;
 2. Seeded precomputed arrays, world/prop/animal drawing functions, and one `renderSceneN(t)` per beat.
-3. `const SCENES = [{{ start, end, fade, fn }}, ...]`, first fade 0, others 0.30; every scene ends at least 0.30 s after the next one starts.
+3. `const SCENES = [{{ start, end, fade, fn }}, ...]`, first fade 0, others 0.30 (0.08 for a hard comedy cut); add `cover: true` to the
+   single funniest scene, the one for the thumbnail (big face, heads below y=700, because the title goes above); every scene ends at least 0.30 s after the next one starts.
 4. `const FLASHES = [[tHit, dur, maxA], ...]` for the impact flashes.
 NEVER redeclare any name listed above (that is a fatal SyntaxError) and never define renderAt or a loop.
 The file is written in TWO PARTS, in this same chat. Both parts are concatenated into one script, so part 2 sees every
