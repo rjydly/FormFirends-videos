@@ -1,6 +1,8 @@
 # FormFriends · vídeos d'humor automàtics
 
-Cada dia, GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb els ninots d'Oops History, per enviar a la parella:
+El vídeo de cada dia ara es fa i es publica des de [FormFriends-Posts](https://github.com/rjydly/FormFriends-Posts/tree/main/videos); aquí només es llança a mà.
+
+GitHub Actions fa sol un vídeo curt (20-32 s) d'humor de parella amb els ninots d'Oops History, per enviar a la parella:
 *"You made plans with your girlfriend. She fell back asleep. Damn."* Tot amb serveis gratuïts.
 
 1. **Guió** (Gemini): tria una situació nova i escriu l'acudit. No repeteix cap tema dels últims 30 vídeos, apuntats a `shorts/temes.md`.
