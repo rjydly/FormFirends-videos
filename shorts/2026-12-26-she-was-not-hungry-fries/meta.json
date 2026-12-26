@@ -1,7 +1,7 @@
 {
  "title": "You Ordered Fries. She Said She Was Not Hungry.",
  "topic": "She said she was not hungry then ate his fries",
- "duration": 20.9,
+ "duration": 22.2,
  "caption": "The napkin pile is a sovereign nation now. Let your friends vote. Link in bio.",
  "hashtags": [
   "#couples",
@@ -13,22 +13,14 @@
  "voice": "Puck",
  "models": {
   "guió": "gemini-3.8-flash",
-  "veu": "gemini-3.8-flash-tts",
-  "animació": "gemini-4-helium",
-  "so": "gemini-4-helium"
+  "veu": "gemini-3.8-flash-tts"
  },
  "portada": "SHE WAS NOT HUNGRY",
- "outro": 18.5,
+ "outro": 19.51,
  "poll": {
   "question": "Who steals more fries?",
   "a": "ME",
   "b": "HER",
   "pct": 4
- },
- "revisio": [
-  "part 1: t=1.85s,2.43s HIM torso floats slightly above counter -> lower hipY in s02 so torso rests behind counter; t=7.56s,8.08s HIM ketchup bottle tucked behind torso and HER hand hidden behind basket with bright tong paddles overlapping her hair -> hold ketchup bottle in frontArm across chest and raise HER tong hand centered between heads with darker steel tongs.",
-  "part 2: revisió descartada",
-  "veu nova amb «Damn» lent; escenes i sons adaptats per Claude"
- ],
- "reserva": true
+ }
 }
