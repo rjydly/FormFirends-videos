@@ -1,5 +1,5 @@
 {
- "duration": 20.9,
+ "duration": 20.6,
  "voice_gain": 1.0,
  "sfx_gain": 0.9,
  "events": [
@@ -11,133 +11,133 @@
   },
   {
    "kind": "impact",
-   "start": 0.4,
+   "start": 0.44,
    "duration": 0.55,
    "gain": 0.65
   },
   {
    "kind": "cash",
-   "start": 1.88,
+   "start": 2.04,
    "duration": 0.65,
    "gain": 0.5
   },
   {
    "kind": "magic",
-   "start": 2.9,
+   "start": 3.19,
    "duration": 0.64,
    "gain": 0.4
   },
   {
    "kind": "bell",
-   "start": 4.19,
+   "start": 4.45,
    "duration": 0.65,
    "gain": 0.5
   },
   {
    "kind": "whoosh",
-   "start": 5.24,
+   "start": 5.26,
    "duration": 0.48,
    "gain": 0.44
   },
   {
    "kind": "whip",
-   "start": 6.01,
+   "start": 5.77,
    "duration": 0.4,
    "gain": 0.65
   },
   {
    "kind": "chime",
-   "start": 8.3,
+   "start": 8.36,
    "duration": 0.55,
    "gain": 0.4
   },
   {
    "kind": "impact",
-   "start": 9.32,
+   "start": 9.58,
    "duration": 0.45,
    "gain": 0.55
   },
   {
    "kind": "whoosh",
-   "start": 9.71,
+   "start": 9.97,
    "duration": 0.32,
    "gain": 0.36
   },
   {
    "kind": "page",
-   "start": 10.3,
+   "start": 10.62,
    "duration": 0.45,
    "gain": 0.45
   },
   {
    "kind": "pop",
-   "start": 11.64,
+   "start": 11.84,
    "duration": 0.35,
    "gain": 0.44
   },
   {
    "kind": "wind",
-   "start": 12.14,
+   "start": 12.31,
    "duration": 1.8,
    "gain": 0.16
   },
   {
    "kind": "drop",
-   "start": 12.56,
+   "start": 12.68,
    "duration": 0.65,
    "gain": 0.58
   },
   {
    "kind": "impact_ice",
-   "start": 12.98,
+   "start": 13.25,
    "duration": 0.35,
    "gain": 0.45
   },
   {
    "kind": "pop",
-   "start": 14.3,
+   "start": 14.61,
    "duration": 0.25,
    "gain": 0.34
   },
   {
    "kind": "steam",
-   "start": 14.74,
+   "start": 15.15,
    "duration": 0.55,
    "gain": 0.48
   },
   {
    "kind": "transition",
-   "start": 16.03,
+   "start": 16.01,
    "duration": 0.5,
    "gain": 0.36
   },
   {
    "kind": "whoosh",
-   "start": 18.24,
+   "start": 17.83,
    "duration": 0.4,
    "gain": 0.42
   },
   {
    "kind": "tick",
-   "start": 18.72,
+   "start": 18.4,
    "duration": 0.12,
    "gain": 0.32
   },
   {
    "kind": "tick",
-   "start": 19.13,
+   "start": 18.8,
    "duration": 0.12,
    "gain": 0.34
   },
   {
    "kind": "tick",
-   "start": 19.55,
+   "start": 19.22,
    "duration": 0.12,
    "gain": 0.36
   },
   {
    "kind": "chime",
-   "start": 19.91,
+   "start": 19.59,
    "duration": 0.8,
    "gain": 0.42
   }

@@ -5,13 +5,10 @@ import json
 VOICE_STYLE = (
     "don't make huge gaps between sentences. speaking rapidly but evenly, like a narrator of a fast-paced short video. "
     "pronounce every word fully and clearly, keep the same speed from start to finish, flow straight from one sentence "
-    "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated"
-)
-
-# La paraula de l'acudit va en un tros a part, amb la seva pròpia manera de dir-se.
-DAMN_STYLE = (
-    "the punchline. one single word, said slowly and heavily stressed: stretch the vowel, daaamn, low, dry and resigned, "
-    "like a tired man staring at the camera. as loud and close as the rest of the narration, never whispered"
+    "into the next. natural storyteller with a dry sense of humor, varied intonation, not exaggerated. "
+    "very important: the word \"Damn\" is the punchline and the only exception. every time it appears, say it slowly and heavily stressed, "
+    "clearly louder than the words around it, stretching the vowel for about half a second, dry and resigned. "
+    "then go straight back to the normal fast pace"
 )
 
 SFX_KINDS = [

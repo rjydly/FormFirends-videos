@@ -144,8 +144,7 @@ def validate(folder, start, end):
 
 def make_voice(g, script, out_wav):
     try:
-        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE,
-                     accents=[(r"\bDamn\b[.!]*", prompts.DAMN_STYLE)])
+        return g.tts(TTS_MODELS, script, TTS_VOICE, str(out_wav), TTS_STYLE)
     except GeminiError as e:
         if os.environ.get("EDGE_TTS_FALLBACK", "1") == "0":
             raise
@@ -269,6 +268,10 @@ def voice_over(g, folder, data):
     words, cut = audio.tighten(wav, align.align(script.split(), heard, voice_dur))
     if cut:
         print(f"[veu] silencis entre frases: he retallat {cut:.1f}s")
+        voice_dur = media_duration(wav)
+    words, strong = audio.emphasize(wav, words)
+    if strong:
+        print(f"[veu] «Damn» més lent i més fort: {strong} cops")
         voice_dur = media_duration(wav)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "128k",
                     str(folder / "voice.mp3")], check=True)

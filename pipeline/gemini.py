@@ -214,7 +214,7 @@ class Gemini:
         return True
 
     # ---------- veu ----------
-    def tts(self, prefs, text, voice, out_wav, style="", accents=()):
+    def tts(self, prefs, text, voice, out_wav, style=""):
         """`text` es llegeix tal qual. L'estil va a part (speechMetadata.style): si anés dins del text, el model el
         podria llegir en veu alta. Els TTS anteriors al 3.8 no tenen aquest camp i llegeixen sense estil."""
         models = self.resolve(prefs, tts=True) if prefs else []
@@ -225,13 +225,13 @@ class Gemini:
             raise GeminiError("Aquesta clau no té cap model TTS disponible")
         errors = []
         for m in models:
-            parts = [{"text": text}]
+            part = {"text": text}
             if style and _has_tts_style(m):
-                parts = _styled_parts(text, style, accents)
+                part["speechMetadata"] = {"style": style}
             elif style:
                 print(f"[gemini] TTS {_short(m)}: no admet estil, llegirà el text sense")
             body = {
-                "contents": [{"parts": parts}],
+                "contents": [{"parts": [part]}],
                 "generationConfig": {
                     "responseModalities": ["AUDIO"],
                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -243,8 +243,8 @@ class Gemini:
                 errors.append(f"{_short(m)}: {e}")
                 print(f"[gemini] TTS {_short(m)} ha fallat ({e})")
                 continue
-            got = d.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            audio = next((p["inlineData"] for p in got if "inlineData" in p), None)
+            parts = d.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            audio = next((p["inlineData"] for p in parts if "inlineData" in p), None)
             if not audio:
                 errors.append(f"{_short(m)}: sense àudio")
                 continue
@@ -260,15 +260,6 @@ class Gemini:
                                "output": u.get("candidatesTokenCount", 0), "thinking": 0, "limit": None, "finish": "STOP"})
             return _short(m)
         raise GeminiError("TTS: tots els models han fallat:\n" + "\n".join(errors))
-
-
-def _styled_parts(text, style, accents):
-    """Parteix el text en trossos, cada un amb el seu estil. accents: [(expressió regular, estil)]."""
-    parts = [(text, style)]
-    for pattern, special in accents:
-        parts = [(bit, special if k % 2 else st) for t, st in parts
-                 for k, bit in enumerate(re.split(f"({pattern})", t) if st == style else [t])]
-    return [{"text": t.strip(), "speechMetadata": {"style": st}} for t, st in parts if t.strip()]
 
 
 def _has_tts_style(model):
