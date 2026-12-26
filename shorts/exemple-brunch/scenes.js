@@ -87,7 +87,7 @@ function s08(t) {
     if (!loud) { ctx.fillStyle = '#e2708a'; ctx.fillRect(-440, -400, 1960, 2800); ctx.fillStyle = 'rgba(255,255,255,0.14)'; for (let i = 0; i < 40; i++) heart(-200 + (i % 8) * 200 + (Math.floor(i / 8) % 2) * 100, 560 + Math.floor(i / 8) * 280, 0.6, 'rgba(255,255,255,0.25)', 0, 0);
       phone(540, 1160, 1.28, -0.08, () => { ctx.fillStyle = '#2c3560'; ctx.fillRect(0, 0, 388, 828); word('11:47', 194, 170, 104, '#fff'); word('Saturday', 194, 250, 36, '#c9d2f5'); box(22, 330, 344, 150, 28, '#f5efe2', 5); word('17 missed calls', 194, 382, 42, '#d7283a'); word('Him ♥', 194, 436, 38, '#141216'); W(() => { ctx.translate(194, 640); oval(0, 0, 76, 76, 'rgba(255,255,255,0.14)', 0); poly([[-34, 24], [-26, -12], [-14, -36], [14, -36], [26, -12], [34, 24]], '#fff', 0); disc(0, 34, 9, '#fff', 0); line([[-52, -52], [52, 52]], 11, '#ff6a5a'); }); }); }
     else { bedroom(t); for (let i = 0; i < 4; i++) { const a = posMod(t * 1.6 + i / 4, 1); ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - a)})`; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(500, 1290, 190 + a * 640, 0, 7); ctx.stroke(); }
-      oval(470, 1500, 470, 170, '#ffffff', 10, -0.04); at(470, 1270, 2.35, () => { ctx.rotate(-0.2 + q * 0.02); drawCuteHead(SLEEPY); SLEEPY.onHead(); ctx.fillStyle = '#731b26'; ctx.beginPath(); ctx.ellipse(0, 40, 21 + q * 4, 25 + q * 9, 0, 0, 7); ctx.fill(); ink(5); ctx.stroke(); oval(0, 54 + q * 7, 12, 8, '#ff7b8a', 0); }); ctx.fillStyle = '#e2708a'; ctx.beginPath(); ctx.moveTo(-440, 1640); ctx.quadraticCurveTo(500, 1440 - q * 20, 1520, 1560); ctx.lineTo(1520, 2400); ctx.lineTo(-440, 2400); ctx.closePath(); ctx.fill(); ink(10); ctx.stroke(); } });
+      box(-440, 1440, 1960, 900, 0, '#f5efe2', 9); oval(470, 1420, 480, 190, '#ffffff', 10, -0.04); at(470, 1210, 2.2, () => { ctx.rotate(-0.12 + q * 0.02); W(() => { ctx.translate(0, 214); bedBody(SLEEPY); }); drawCuteHead(SLEEPY); SLEEPY.onHead(); ctx.fillStyle = '#731b26'; ctx.beginPath(); ctx.ellipse(0, 40, 21 + q * 4, 25 + q * 9, 0, 0, 7); ctx.fill(); ink(5); ctx.stroke(); oval(0, 54 + q * 7, 12, 8, '#ff7b8a', 0); }); ctx.fillStyle = '#e2708a'; ctx.beginPath(); ctx.moveTo(-440, 1700); ctx.quadraticCurveTo(500, 1560 - q * 20, 1520, 1640); ctx.lineTo(1520, 2400); ctx.lineTo(-440, 2400); ctx.closePath(); ctx.fill(); ink(10); ctx.stroke(); at(500, 1681, 2.2, () => { drawCuteStickArm(-50, -88, -112, -20, -40, 14 - q * 4, '#f8d4ad'); drawCuteStickArm(56, -88, 112, -24, 40, 6 - q * 4, '#f8d4ad'); }); } });
   if (loud) at(545 + q * 4, 545, pop(t, B.isNot, 0.25) * (1 + q * 0.05), () => { ctx.font = "800 118px 'Figtree', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 26; ctx.strokeStyle = '#141216'; ctx.strokeText('GRRRRZZZK', 0, 0); ctx.fillStyle = '#ffc94a'; ctx.fillText('GRRRRZZZK', 0, 0); }, -0.04);
 }
 // 9. Two p.m.
@@ -97,9 +97,9 @@ function s09(t) {
 }
 // 10. She's lying. Literally. In bed. (three steps back)
 function s10(t) {
-  const st = t < B.literally ? 0 : t < B.bed ? 1 : 2, z = [2.5, 1.65, 1.0][st], t0 = [B.lying, B.literally, B.bed][st];
-  W(() => { applyCam(ctx, z * lerp(1.05, 1, easeOut3(rango(t, t0, t0 + 0.2))), [450, 510, 540][st], [1300, 1310, 1180][st], shakeAt(t, t0, 0.3, 9)); bedroom(t);
-    bedSide(655, 1660, 0.94, t, [{ ...HER_BED, expr: 'happy', lookX: 1 }], { cover: '#e2708a', over: () => { drawCuteStickArm(-168, -186, 30, -200, -40, -330, '#f8d4ad', () => W(() => { ctx.translate(10, -16); ctx.rotate(0.2); mobile(1); })); } }); if (st === 2) { box(36, 1410, 190, 250, 10, '#8a5a38', 8); alarmClock(130, 1410, 0.62, '2:00', 'PM'); } });
+  const st = t < B.literally ? 0 : t < B.bed ? 1 : 2, z = [2.2, 1.55, 1.0][st], t0 = [B.lying, B.literally, B.bed][st];
+  W(() => { applyCam(ctx, z * lerp(1.05, 1, easeOut3(rango(t, t0, t0 + 0.2))), [520, 530, 540][st], [1300, 1310, 1180][st], shakeAt(t, t0, 0.3, 9)); bedroom(t);
+    bedSide(655, 1660, 0.94, t, [{ ...HER_BED, expr: 'happy', lookX: 1, arm: [40, -220, -6, -350, () => W(() => { ctx.translate(10, -16); ctx.rotate(0.2); mobile(1); })] }], { cover: '#e2708a' }); if (st === 2) { box(36, 1410, 190, 250, 10, '#8a5a38', 8); alarmClock(130, 1410, 0.62, '2:00', 'PM'); } });
   if (st === 2) stamp(t, B.bed, 'ON HER WAY', '#ff6a5a');
 }
 // 11. Angry walk
@@ -116,7 +116,7 @@ function s12(t) {
   const soft = t > B.five + 0.25, lift = easeOutBack(rango(t, B.five - 0.15, B.five + 0.2));
   W(() => { cam(t, B.says, B.nine, 1.0, 1.06, 1260); bedroom(t, false, '#ffb27a');
     who(875, 1560, 1.28, { ...DATE, facing: -1, expr: soft ? 'shock' : 'angry', lookX: 1, lookY: 1, backArm: armTo('back', soft ? 70 : 104, soft ? -10 : -70), holdBack: () => W(() => { ctx.rotate(soft ? 1.6 : 0.4); flowers(0.8, 1); }), frontArm: armTo('front', soft ? -78 : -100, soft ? 0 : -30, soft ? 22 : 60) });
-    bedSide(470, 1740, 1.08, t, [{ ...HER_BED, expr: 'happy', lookX: 1, lookY: -1, blink: Math.sin(t * 5) > 0.7 ? 1 : 0 }], { cover: '#e2708a', over: () => { W(() => { ctx.fillStyle = '#c9566f'; ctx.beginPath(); ctx.moveTo(-60, -200); ctx.quadraticCurveTo(90, -260 - lift * 150, 300, -250 - lift * 130); ctx.quadraticCurveTo(330, -160, 380, -100); ctx.lineTo(-40, -100); ctx.closePath(); if (lift > 0.02) { ctx.fill(); ink(8); ctx.stroke(); } }); drawCuteStickArm(-130, -190, -10, -210, lerp(-20, 120, lift), lerp(-250, -350, lift), '#f8d4ad'); } }); });
+    bedSide(470, 1740, 1.08, t, [{ ...HER_BED, expr: 'happy', lookX: 1, lookY: -1, blink: Math.sin(t * 5) > 0.7 ? 1 : 0, arm: [10, -210, lerp(20, 150, lift), lerp(-250, -368, lift)] }], { cover: '#e2708a', under: () => { W(() => { ctx.fillStyle = '#c9566f'; ctx.beginPath(); ctx.moveTo(-60, -200); ctx.quadraticCurveTo(90, -260 - lift * 150, 300, -250 - lift * 130); ctx.quadraticCurveTo(330, -160, 380, -100); ctx.lineTo(-40, -100); ctx.closePath(); if (lift > 0.02) { ctx.fill(); ink(8); ctx.stroke(); } }); } }); });
   bubble(400, 850, pop(t, B.five, 0.25), '5 minutes', 250, 1060, { size: 84 });
 }
 // 13-15. Nine p.m., damn, best brunch ever: same bed, only the faces change
@@ -124,7 +124,7 @@ function s13(t) {
   const dm = t > B.damn2 - 0.08, bst = t > B.best - 0.05, lean = smooth(rango(t, B.best, B.best + 0.35)), gr = t > B.dinner - 0.1 && !dm;
   const him = bst ? { ...DATE, expr: 'happy', lookX: 1, blink: t > B.best + 0.45 ? 1 : 0, rot: 0.1, dx: 30 * lean } : dm ? { ...dead(DATE) } : { ...DATE, expr: 'sleep', rot: -0.1 };
   W(() => { const z = dm && !bst ? 1.5 : 1.02 + 0.06 * rango(t, bst ? B.best : B.nine, bst ? B.end : B.damn2); applyCam(ctx, z, dm && !bst ? 400 : 540, dm && !bst ? 1040 : 1000, shakeAt(t, gr ? B.dinner - 0.1 : -9, 0.45, 13)); fillSky([[0, '#1b2347'], [1, '#2a3058']]); drawRadialGlow(860, 620, 700, 'rgba(160,180,255,0.28)', 'rgba(160,180,255,0)');
-    bedTop(t, [him, { ...SLEEPY, rot: bst ? lerp(0.12, -0.32, lean) : 0.12, dx: -120 * lean, dy: 14 * lean }], { cover: '#c9566f', y: 1010, over: () => { W(() => { ctx.translate(120, 1610); ctx.rotate(1.2); flowers(1.1, 1); }); if (gr) bubble(560, 1530, pop(t, B.dinner - 0.1, 0.2) * (1 + Math.sin(t * 40) * 0.03), 'GRRROWL', 420, 1350, { size: 78, col: '#ffe28a' }); } });
+    bedTop(t, [him, { ...SLEEPY, rot: bst ? lerp(0.12, -0.32, lean) : 0.12, dx: -120 * lean, dy: 14 * lean }], { cover: '#c9566f', y: 1010, over: () => { W(() => { ctx.translate(560, 1830); ctx.rotate(1.2); flowers(1.1, 1); }); if (gr) bubble(600, 1560, pop(t, B.dinner - 0.1, 0.2) * (1 + Math.sin(t * 40) * 0.03), 'GRRROWL', 400, 1390, { size: 78, col: '#ffe28a' }); } });
     if (!dm) zzz(t, 380, 850, 1.1, -1); if (!bst) zzz(t + 0.3, dm ? 830 : 800, 850, 1.1); if (bst) hearts(t, 540, 900, 5, 1.1); ctx.fillStyle = `rgba(12,18,52,${bst ? 0.12 : 0.3})`; ctx.fillRect(-500, -500, 2100, 3000); });
   if (!dm) at(540, 560, pop(t, B.nineW - 0.05, 0.3), () => alarmClock(0, 60, 1.05, '9:00', 'PM'));
 }

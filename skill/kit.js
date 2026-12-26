@@ -162,7 +162,7 @@ const messyHair = (col, len = 84) => () => { longHair(col, len)(); [[-66, -70, -
 // THE COUPLE. Same clothes, hair and size in every video: spread them and add the pose, e.g. who(x, g, s, { ...HER, expr: 'happy' }).
 const HIM = { outfit: 'hoodie', bodyCol: '#3f8fb5', hairCol: '#332018' };
 const HER = { outfit: 'hoodie', bodyCol: '#e2708a', hairCol: '#8a4a24', onHead: longHair('#8a4a24') };
-const HER_BED = { ...HER, onHead: messyHair('#8a4a24') };
+const HER_BED = { ...HER, outfit: 'pajama', bodyCol: '#a5dccb', onHead: messyHair('#8a4a24') };
 const LOVE = '#ff5d73', WINE = '#490f17';
 
 function heart(x, y, s, col = LOVE, rot = 0, lw = 6) { at(x, y, s, () => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 34); ctx.bezierCurveTo(-74, -14, -40, -66, 0, -28); ctx.bezierCurveTo(40, -66, 74, -14, 0, 34); ctx.fill(); if (lw) { ink(lw); ctx.stroke(); } }, rot); }
@@ -181,25 +181,38 @@ function chatMsg(y, lines, mine, u = 1) { const size = 40, h = lines.length * 48
 function chatTop(name, col = '#e2708a') { ctx.fillStyle = '#fffaf2'; ctx.fillRect(0, 0, 388, 150); line([[0, 150], [388, 150]], 5, '#141216'); disc(58, 98, 30, col, 5); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#141216'; ctx.font = "800 40px 'Figtree', sans-serif"; ctx.fillText(name, 104, 100); }
 // Bedside clock standing on y, e.g. alarmClock(200, 1500, 1, '11:00', 'AM')
 function alarmClock(x, y, s, txt, ampm = '', col = '#d7283a') { at(x, y, s, () => { [-80, 80].forEach(d => box(d - 14, -14, 28, 20, 6, '#141216', 0)); box(-150, -150, 300, 142, 30, col, 8); box(-126, -128, 252, 98, 14, '#1b2333', 6); word(txt, ampm ? -28 : 0, -76, 74, '#7bea8a'); if (ampm) word(ampm, 88, -76, 34, '#7bea8a'); }); }
+// Upper body of somebody lying down, in rig space (the neck at (0, -120), the hips at (0, 30)). Pajamas get a collar and buttons.
+function bedBody(p) { drawCuteTorso(p.bodyCol, p.trimCol || '#ffffff', p.outfit, p.bib, 1); if (p.outfit === 'pajama') { poly([[-34, -116], [0, -84], [34, -116], [20, -122], [-20, -122]], '#ffffff', 5); [-62, -32, -2].forEach(y => disc(0, y, 6, '#ffffff', 3.5)); } }
 // Bed seen from the side; legs on g; about 860*s wide, the pillow on the left. people: 1 or 2 rig options ({ ...HER_BED, expr: 'sleep' }).
-// The FIRST person is the one nearest the camera. o.cover: blanket color. o.over(): draws on top, in the bed's local space (head at about (-215, -300)).
+// It draws the WHOLE person: head, shoulders and chest out of the blanket, an arm on top, legs and feet as a shape under it. Never draw a head alone.
+// The FIRST person is the one nearest the camera. p.arm: [elbowX, elbowY, handX, handY, hold] moves the near arm (shoulder at (-92, -250)).
+// o.cover: blanket color, different from their clothes. o.under() / o.over(): draw behind / in front of the near arm, in the bed's local space (head at about (-215, -300)).
 function bedSide(x, g, s, t, people, o = {}) {
   const f = o.facing || 1; ctx.save(); ctx.translate(x, g); ctx.scale(s * f, s); oval(0, 4, 440, 20, 'rgba(10,8,16,0.25)', 0);
   box(-440, -430, 50, 434, 16, '#8a5a38', 8); box(388, -240, 46, 244, 14, '#8a5a38', 8); box(-400, -130, 800, 70, 8, '#a8713f', 8); box(-396, -214, 790, 92, 30, '#f5efe2', 8);
   oval(-270, -238, 122, 48, '#ffffff', 7, -0.06);
-  const br = Math.sin(t * 2.2) * 7, cover = o.cover || '#6f7fc0';
-  people.slice().reverse().forEach((p, k) => { const near = k === people.length - 1; W(() => { ctx.translate(near ? -205 : -80, (near ? -298 : -330) + br * 0.3); ctx.rotate(near ? -0.24 : 0.1); drawCuteHead(p); if (p.onHead) p.onHead(); }); });
-  ctx.fillStyle = cover; ctx.beginPath(); ctx.moveTo(-190, -122); ctx.lineTo(-176, -196); ctx.quadraticCurveTo(-150, -262 - br, -40, -290 - br); ctx.quadraticCurveTo(90, -318 - br, 190, -262 - br * 0.6); ctx.quadraticCurveTo(300, -258, 384, -222); ctx.quadraticCurveTo(404, -160, 392, -84); ctx.lineTo(-150, -84); ctx.closePath(); ctx.fill(); ink(8); ctx.stroke();
-  line([[-172, -190], [-128, -226 - br * 0.6], [-40, -252 - br]], 7, 'rgba(20,18,22,0.35)'); line([[60, -230], [120, -150]], 6, 'rgba(20,18,22,0.18)'); line([[230, -214], [262, -136]], 6, 'rgba(20,18,22,0.18)');
+  const br = Math.sin(t * 2.2) * 7, cover = o.cover || '#6f7fc0', near = people[0];
+  people.slice().reverse().forEach(p => { const n = p === near; W(() => { ctx.translate(n ? 0 : 120, n ? 0 : -34); W(() => { ctx.translate(-18, -226 - br * 0.3); ctx.rotate(-1.36); bedBody(p); }); ctx.translate(-205, -298 + br * 0.3); ctx.rotate(n ? -0.24 : 0.1); drawCuteHead(p); if (p.onHead) p.onHead(); }); });
+  ctx.fillStyle = cover; ctx.beginPath(); ctx.moveTo(-62, -84); ctx.lineTo(-66, -180); ctx.quadraticCurveTo(-64, -262 - br, -28, -296 - br); ctx.quadraticCurveTo(60, -306 - br, 150, -252); ctx.quadraticCurveTo(196, -240, 206, -282); ctx.quadraticCurveTo(228, -330, 262, -290); ctx.quadraticCurveTo(284, -236, 384, -222); ctx.quadraticCurveTo(404, -160, 392, -84); ctx.closePath(); ctx.fill(); ink(8); ctx.stroke();
+  W(() => { ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.beginPath(); ctx.moveTo(-80, -70); ctx.lineTo(-22, -70); ctx.quadraticCurveTo(-34, -200, 14, -320); ctx.lineTo(-80, -320); ctx.closePath(); ctx.fill(); ink(5); ctx.stroke(); });
+  line([[60, -236], [150, -196], [214, -206]], 6, 'rgba(20,18,22,0.2)'); line([[236, -262], [244, -200]], 6, 'rgba(20,18,22,0.2)'); line([[290, -210], [312, -136]], 6, 'rgba(20,18,22,0.18)');
+  if (o.under) o.under(br);
+  const [ex, ey, hx, hy, hold] = near.arm || [-60, -196, 24, -238 - br * 0.6]; drawCuteStickArm(-92, -250 - br * 0.3, ex, ey, hx, hy, near.skinCol || '#f8d4ad', hold);
   if (o.over) o.over(br); ctx.restore();
 }
 // Bed seen from above, fills the lower screen: heads at (330, 1000) and (750, 1000) (one person: give [null, person] or [person, null]).
+// It draws the WHOLE person too: chest and arms out of the blanket, legs and feet as a shape under it. p.dx, p.dy move them, p.rot turns the head.
+// p.arms: [[elbowX, elbowY, handX, handY], [...]] in rig space, left and right (shoulders at (-52, -84) and (50, -84)).
 function bedTop(t, people, o = {}) {
-  const br = Math.sin(t * 2.2) * 8, cover = o.cover || '#6f7fc0', y = o.y || 1000; box(-60, y - 250, 1200, 1700, 40, '#8a5a38', 10); box(-10, y - 200, 1100, 1700, 40, '#f5efe2', 8);
+  const br = Math.sin(t * 2.2) * 8, cover = o.cover || '#6f7fc0', y = o.y || 1000, e = y + 262; box(-60, y - 250, 1200, 1700, 40, '#8a5a38', 10); box(-10, y - 200, 1100, 1700, 40, '#f5efe2', 8);
   [330, 750].forEach(x => { box(x - 190, y - 150, 380, 260, 80, '#ffffff', 8); });
-  people.forEach((p, i) => { if (!p) return; W(() => { ctx.translate((i ? 750 : 330) + (p.dx || 0), y + (p.dy || 0)); ctx.rotate((p.rot || 0)); ctx.scale(1.25, 1.25); drawCuteHead(p); if (p.onHead) p.onHead(); }); });
-  ctx.fillStyle = cover; ctx.beginPath(); ctx.moveTo(-40, y + 190); ctx.bezierCurveTo(180, y + 130 - br, 420, y + 150 - br, 540, y + 190); ctx.bezierCurveTo(660, y + 150 - br, 900, y + 130 - br, 1120, y + 190); ctx.lineTo(1120, 2360); ctx.lineTo(-40, 2360); ctx.closePath(); ctx.fill(); ink(9); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.moveTo(-40, y + 194); ctx.bezierCurveTo(180, y + 134 - br, 420, y + 154 - br, 540, y + 194); ctx.bezierCurveTo(660, y + 154 - br, 900, y + 134 - br, 1120, y + 194); ctx.lineTo(1120, y + 270); ctx.bezierCurveTo(900, y + 214 - br, 660, y + 234 - br, 540, y + 270); ctx.bezierCurveTo(420, y + 234 - br, 180, y + 214 - br, -40, y + 270); ctx.closePath(); ctx.fill();
+  const each = fn => people.forEach((p, i) => { if (p) W(() => { ctx.translate((i ? 750 : 330) + (p.dx || 0), y + (p.dy || 0)); ctx.rotate((p.rot || 0) * 0.3); ctx.scale(1.25, 1.25); fn(p); }); });
+  each(p => { W(() => { ctx.translate(0, 214); bedBody(p); }); W(() => { ctx.rotate((p.rot || 0) * 0.7); drawCuteHead(p); if (p.onHead) p.onHead(); }); });
+  const edge = d => { ctx.moveTo(-40, e + 30 + d); ctx.bezierCurveTo(150, e - 26 - br + d, 480, e - 26 - br + d, 540, e + 16 + d); ctx.bezierCurveTo(600, e - 26 - br + d, 930, e - 26 - br + d, 1120, e + 30 + d); };
+  ctx.fillStyle = cover; ctx.beginPath(); edge(0); ctx.lineTo(1120, 2360); ctx.lineTo(-40, 2360); ctx.closePath(); ctx.fill(); ink(9); ctx.stroke();
+  W(() => { ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(-60, e - 80, 1240, 130); });
+  people.forEach((p, i) => { if (!p) return; const x = (i ? 750 : 330) + (p.dx || 0) * 0.6; [-1, 1].forEach(d => { line([[x + d * 84, e + 90], [x + d * 74, e + 250], [x + d * 56, e + 400]], 8, 'rgba(20,18,22,0.2)'); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.ellipse(x + d * 36, e + 440, 32, 44, d * 0.2, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(20,18,22,0.28)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(x + d * 36, e + 440, 40, Math.PI * 0.95, Math.PI * 2.05); ctx.stroke(); }); line([[x, e + 150], [x, e + 390]], 6, 'rgba(20,18,22,0.14)'); });
+  each(p => { const [l, r] = p.arms || [[-96, -20, -30, 22], [94, -20, 30, 30]]; ctx.translate(0, 214); drawCuteStickArm(-52, -84, ...l.slice(0, 4), p.skinCol || '#f8d4ad', l[4]); drawCuteStickArm(50, -84, ...r.slice(0, 4), p.skinCol || '#f8d4ad', r[4]); });
   if (o.over) o.over(br);
 }
 // Dead stare to the camera (heavy eyelids, flat mouth): the face of every "Damn.". Use: who(x, g, s, dead(HIM)) or drawCuteHead + onHead.

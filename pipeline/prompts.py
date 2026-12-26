@@ -67,6 +67,9 @@ Besides the helpers above, all of this already exists: shortcuts, worlds and pro
   If the script talks about another partner or a friend, make them a constant in the same way, with their own hair and color.
 - `phone` + `chatTop` + `chatMsg` for text messages, `bubble` for speech, `bedSide` / `bedTop` for beds, `alarmClock`, `zzz`, `hearts`, `heart`.
 - `say('word', n)` gives the second a word starts: put every beat in one object at the top, as the example does, never typed numbers.
+- EVERY PERSON HAS A BODY. A head alone on a pillow, a sofa or a blanket is a mistake: `bedSide` / `bedTop` already draw chest, arms and legs under
+  the blanket. In a close-up of someone lying down draw `bedBody` too, and leave the shoulders out of the blanket. The only allowed
+  head alone is a close-up where the frame cuts at the neck.
 - `who` puts feet on the ground, `seat` is for people without legs on screen (sofa, car, behind a table).
 {kit}
 """
@@ -184,7 +187,7 @@ REVIEW = """These are real frames of the PART {part} you just wrote, in order, e
 which is the reference video). The video already works and is probably good: the DEFAULT answer is OK, with no changes.
 
 Change something ONLY if a normal viewer would notice a glaring mistake at first sight on a phone, for example: a face hidden by a prop or
-another person, someone floating or sunk in the ground, a vehicle driving over a person, a key object cut by the edge or hidden,
+another person, a head without a body (in bed, on a sofa, behind furniture), someone floating or sunk in the ground, a vehicle driving over a person, a key object cut by the edge or hidden,
 unreadable text, an empty or broken scene, a picture that contradicts the sentence.
 Do NOT touch anything out of obligation: no polishing, no matters of taste, no extra detail, no redesign of scenes that work.
 Small overlaps and frames caught in the middle of a movement or explosion are normal.
